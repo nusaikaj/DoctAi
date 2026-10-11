@@ -1,0 +1,27 @@
+import { Activity, ArrowDown, ArrowRight, Check, FileHeart, FileText, Heart, HeartHandshake, LockKeyhole, MessageCircle, Pill, ShieldCheck, Sparkles, Stethoscope } from 'lucide-react'
+import { useLanguage } from '../lib/i18n'
+import type { Flow } from '../lib/types'
+
+function ReportIllustration() {
+  return <div className="hero-art" lang="en" aria-label="Illustration of a fictional sample report">
+    <div className="art-orbit orbit-one" /><div className="art-orbit orbit-two" /><span className="art-dot dot-one" /><span className="art-dot dot-two" />
+    <div className="floating-icon floating-heart"><Heart size={25} strokeWidth={1.6} /></div><div className="floating-icon floating-plus"><span>+</span></div>
+    <div className="illustration-card"><div className="illustration-heading"><span className="mini-logo"><FileHeart size={21} /></span><div><p>Your health, in perspective</p><span>A fictional preview</span></div><span className="illustration-dots">•••</span></div><div className="illustration-divider" /><div className="flex items-center gap-2"><span className="art-tiny-dot" /><span className="illustration-overline">UNDERSTANDING YOUR REPORT</span></div><p className="illustration-title">A little less complicated.</p><div className="illustration-report"><div className="flex items-center justify-between"><span>Hemoglobin (Hb)</span><FileText size={16} /></div><div className="report-skeleton"><i /><i /><i /></div><div className="chart-bars" aria-hidden="true">{[34, 56, 45, 73, 62, 87, 76, 98, 83, 109, 97, 123].map((height, index) => <span key={index} style={{ height }} />)}</div><div className="chart-caption"><span>YOUR REPORT</span><span>A CLEARER PICTURE</span></div></div><div className="illustration-note"><span><Sparkles size={17} /></span><div><b>Medical words. Everyday language.</b><p>More understanding, one step at a time.</p></div></div></div>
+    <div className="floating-reassurance"><span><Check size={18} strokeWidth={2.5} /></span><div><b>Made for your next conversation</b><p>With a qualified clinician</p></div></div><span className="art-caption">ILLUSTRATION ONLY · NO REPORT ANALYSED</span>
+  </div>
+}
+
+export function Home({ onStart, onDemo }: { onStart: (flow: Flow) => void; onDemo: () => void }) {
+  const { t } = useLanguage()
+  const options = [
+    { flow: 'report', icon: FileText, description: 'reportBody', meta: 'reportMeta', action: 'startReport' },
+    { flow: 'symptoms', icon: Stethoscope, description: 'symptomsBody', meta: 'symptomsMeta', action: 'startSymptoms' },
+    { flow: 'medicine', icon: Pill, description: 'medicineBody', meta: 'medicineMeta', action: 'startMedicine' },
+  ] as const
+  return <>
+    <section className="hero page-width"><div className="hero-copy"><div className="hero-eyebrow"><span><Sparkles size={14} /></span>{t('eyebrow')}</div><h1 className="hero-title">{t('heroStart')}<br /><span>{t('heroEnd')}</span></h1><p className="hero-tagline">{t('tagline')}</p><p className="hero-description">{t('heroBody')}</p><div className="hero-actions"><a href="#get-started" className="button button-primary button-large">{t('getStarted')}<ArrowDown size={18} /></a><button type="button" className="hero-demo-link" onClick={onDemo}>{t('explore')}<ArrowRight size={16} /></button></div><div className="hero-assurances"><span><ShieldCheck size={16} />{t('private')}</span><i /><span><Check size={16} />{t('noAccount')}</span></div></div><ReportIllustration /></section>
+    <section id="get-started" className="options-section page-width"><div className="section-intro"><span className="eyebrow">{t('threeWays')}</span><h2>{t('choose')}</h2><p>{t('chooseBody')}</p></div><div className="option-grid">{options.map(({ flow, icon: Icon, description, meta, action }, index) => <button type="button" key={flow} onClick={() => onStart(flow)} className={`option-card ${flow}`}><div className="flex justify-between items-start"><span className="option-icon"><Icon size={28} strokeWidth={1.6} /></span><span className="option-index">0{index + 1}</span></div><h3>{t(flow)}</h3><p className="option-description">{t(description)}</p><p className="option-meta">{t(meta)}</p><span className="option-action">{t(action)}<span><ArrowRight size={19} /></span></span></button>)}</div></section>
+    <section id="how-it-works" className="how-section page-width"><div className="section-intro"><span className="eyebrow">{t('howItWorks')}</span><h2>{t('yourPace')}</h2><p>{t('howBody')}</p></div><div className="how-grid">{[{ icon: FileHeart, title: 'step1', body: 'step1Body' }, { icon: Check, title: 'step2', body: 'step2Body' }, { icon: MessageCircle, title: 'step3', body: 'step3Body' }].map(({ icon: Icon, title, body }, index) => <div className="how-item" key={title}><div className="how-icon"><Icon size={23} strokeWidth={1.6} /><span>{index + 1}</span></div><h3>{t(title as 'step1')}</h3><p>{t(body as 'step1Body')}</p></div>)}</div></section>
+    <section className="page-width"><div className="trust-band"><div><span className="trust-icon"><LockKeyhole size={24} strokeWidth={1.6} /></span><div><h3>{t('privacyTitle')}</h3><p>{t('privacyBody')}</p></div></div><div><span className="trust-icon"><HeartHandshake size={26} strokeWidth={1.6} /></span><div><h3>{t('thoughtful')}</h3><p>{t('thoughtfulBody')}</p></div></div></div><div className="prefooter"><Activity size={18} /><span>{t('questions')}</span><Heart size={13} /></div></section>
+  </>
+}
